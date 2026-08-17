@@ -1,0 +1,172 @@
+@use 'mixins';
+@use 'variables';
+
+// Обнуление стилей
+
+/* Указываем box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Убираем внутренние отступы */
+ul[class],
+ol[class] {
+    padding: 0;
+}
+
+/* Убираем внешние отступы */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+.fancybox-slide--html {
+    padding: 0;
+}
+
+/* Выставляем основные настройки по-умолчанию для body */
+body {
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+}
+
+/* Удаляем стандартную стилизацию для всех ul и il, у которых есть атрибут class*/
+ul[class],
+ol[class] {
+    list-style: none;
+}
+
+/* Элементы a, у которых нет класса, сбрасываем до дефолтных стилей */
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+/* Упрощаем работу с изображениями */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Указываем понятную периодичность в потоке данных у article*/
+article > * + * {
+    margin-top: 1em;
+}
+
+/* Наследуем шрифты для инпутов и кнопок */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+.container {
+    @include mixins.Container
+}
+
+a:active, /* активная/посещенная ссылка */
+a:hover,  /* при наведении */
+a {
+  text-decoration: none;
+  color: variables.$MainColorText;
+}
+
+.wrapper {
+
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.wrapper.page-content footer {
+    margin-top: 60px;
+}
+
+body {
+    font-family: variables.$FontFamily;
+}
+
+html.lock {
+    overflow: hidden;
+}
+
+//На сайте нет h1 заголовка
+h1 {
+    font-family: variables.$FontFamily;
+    font-size: 42px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: #000;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-variant-numeric: lining-nums proportional-nums;
+    font-family: variables.$OpenSans;
+    font-size: clamp(2rem, 1.74rem + 1.15vw, 3.125rem);
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+h3 {
+    font-family: variables.$OpenSans;
+    font-size: clamp(1.125rem, 1.038rem + 0.38vw, 1.5rem);
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+#toTop {
+    position: fixed;
+    right: clamp(0.938rem, 0.216rem + 3.21vw, 4.063rem);
+    bottom: clamp(1.25rem, 0.817rem + 1.92vw, 3.125rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(2.625rem, 2.048rem + 2.56vw, 5.125rem);
+    height: clamp(2.625rem, 2.048rem + 2.56vw, 5.125rem);
+    border-radius: 41px;
+    background: rgba(118, 118, 118, 0.10);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity variables.$time;
+    z-index: 10;
+    &.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}

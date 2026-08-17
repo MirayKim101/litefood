@@ -1,0 +1,12 @@
+@use '/resources/scss/common/variables';
+@media(max-width: 992px) {
+    .faq {
+        &__list {
+            &-item {
+                &-icon {
+                    right: 0;
+                }
+            }
+        }
+    }
+}

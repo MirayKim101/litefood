@@ -1,0 +1,57 @@
+@use '/resources/scss/common/variables';
+
+@media(max-width: 992px) {
+    .callback {
+        &__img {
+            display: none;
+        }
+
+        &__wrapper {
+            justify-content: flex-start;
+        }
+
+        &__content {
+            width: 100%;
+            &-form {
+                &-inputs {
+                   &-fields {
+                       justify-content: space-between;
+                   }
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 768px) {
+    .callback {
+        &__content {
+            &-form {
+                &-inputs {
+                    &-fields {
+                       flex-direction: column;
+                        & > .form-mb {
+                            max-width: 100%;
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 480px) {
+    .callback {
+        &__content {
+            &-form {
+              &-info {
+                  &-btn {
+                      width: 100%;
+                  }
+              }
+            }
+        }
+    }
+}
+

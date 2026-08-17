@@ -1,0 +1,855 @@
+@use '/resources/scss/common/variables';
+
+.rations {
+    background: #F9F9F9;
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1rem, 0.928rem + 0.32vw, 1.313rem);
+    }
+
+    &__title {
+        align-self: center;
+        color: variables.$MainColorText;
+        font-variant-numeric: lining-nums proportional-nums;
+        font-family: variables.$OpenSans;
+        font-size: clamp(2rem, 1.74rem + 1.15vw, 3.125rem);
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+
+        &-info {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+
+
+            &-calculator {
+                max-width: 260px;
+                width: 100%;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                background-color: variables.$MainColorText;
+                color: variables.$SecondColorText;
+                font-family: variables.$OpenSans;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                letter-spacing: 0.32px;
+                transition: background-color variables.$time ease;
+
+                &:hover {
+                    background-color: #383838;
+                    color: variables.$SecondColorText;
+                }
+
+            }
+        }
+
+        &-meals {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+
+            &-top {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+
+                &-week {
+                    width: 100%;
+
+                }
+
+                &-next {
+                    max-width: 260px;
+                    width: 100%;
+                    height: 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 22px;
+                    color: variables.$SecondColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    letter-spacing: 0.32px;
+                    border-radius: 8px;
+                    background-color: variables.$MainColorText;
+                    transition: background-color variables.$time ease;
+
+                    &:hover, &:focus {
+                        background-color: #383838;
+                    }
+                }
+            }
+
+
+            &-body {
+                &-list {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    row-gap: 30px;
+                    column-gap: 25px;
+
+
+                    .dish-enter-from,
+                    .dish-leave-to {
+                        opacity: 0;
+                        transform: translateY(10px);
+                    }
+
+                    .dish-enter-active,
+                    .dish-leave-active {
+                        transition: opacity 0.3s ease, transform 0.3s ease;
+                    }
+
+                    .dish-enter-to,
+                    .dish-leave-from {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+
+            }
+        }
+    }
+}
+
+.rations__tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &-tab {
+        max-width: 384px;
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 2px;
+        border-radius: 20px;
+        transition: background-color variables.$time ease;
+
+
+        &:first-child {
+            background-color: #FFEFBD;
+
+            &.active {
+                background-color: #F7BA00;
+            }
+        }
+
+        &:nth-child(2) {
+            background-color: #D8EEFA;
+
+            &.active {
+                background-color: #1EA1E5;
+            }
+
+        }
+
+        &:last-child {
+            background-color: #FFD5CD;
+            border-radius: 20px;
+
+            &.active {
+                background: #E53311;
+            }
+        }
+
+
+        &-title {
+            color: #FFF;
+            font-family: variables.$OpenSans;
+            font-size: clamp(1.125rem, 1.038rem + 0.38vw, 1.5rem);
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+        }
+
+        &-subtitle {
+            color: #FFF;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+    }
+}
+
+.rations__select {
+    position: relative;
+    max-width: 260px;
+    width: 100%;
+    height: 50px;
+    border-radius: 8px;
+    border: 1px solid #000;
+    background: #FFF;
+
+    &-header {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+
+        &-title {
+            display: block;
+            color: variables.$MainColorText;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: 0.32px;
+        }
+
+
+        &-icon {
+            flex-shrink: 0;
+            transform: rotate(0);
+            transition: transform variables.$time ease;
+        }
+    }
+
+    &-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: 0;
+        top: 56px;
+        width: 100%;
+        height: auto;
+
+
+        & li {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 50px;
+            border-radius: 8px;
+            background: #FFF;
+            box-shadow: 0 0 2.8px 0 rgba(0, 0, 0, 0.19);
+            color: variables.$MainColorText;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: 0.32px;
+        }
+    }
+
+
+    .dropdown-enter-from,
+    .dropdown-leave-to {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+
+    .dropdown-enter-active,
+    .dropdown-leave-active {
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+
+    .dropdown-enter-to,
+    .dropdown-leave-from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rations__days {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    &-day {
+        max-width: 110px;
+        width: 100%;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        border-radius: 8px;
+        border: 1px solid #DCDFE8;
+        background-color: #F9F9F9;
+        padding: 14px 16px;
+        transition: background-color variables.$time ease;
+
+        &-title {
+            color: variables.$MainColorText;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 18px;
+            letter-spacing: 0.32px;
+            transition: color variables.$time ease;
+        }
+
+        &-date {
+            color: #808080;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 18px;
+            letter-spacing: 0.32px;
+            transition: color variables.$time ease;
+        }
+
+        &.active {
+            background-color: #161616;
+        }
+
+        &.active &-title {
+            color: #FFF;
+        }
+
+        &.active &-date {
+            color: #808080;
+        }
+    }
+}
+
+.rations__btn {
+    max-width: 204px;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: variables.$MainColorText;
+    color: variables.$SecondColorText;
+    font-family: variables.$OpenSans;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.32px;
+    transition: background-color variables.$time ease;
+
+    &:hover {
+        background-color: #383838;
+        color: variables.$SecondColorText;
+    }
+}
+
+.rations__modal {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-radius: 20px;
+
+    &-title {
+        max-width: 316px;
+        width: 100%;
+        color: variables.$MainColorText;
+        text-align: center;
+        align-self: center;
+        font-family: variables.$Raleway;
+        font-size: clamp(1.5rem, 1.385rem + 0.51vw, 2rem);
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+    }
+
+    &-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        &-top {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            & .form-mb {
+
+                & label {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$Raleway;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+
+                & input {
+                    border-radius: 4px;
+                    border: 1px solid #F1F1F1;
+                    background: #FCFCFC;
+                }
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            &-top {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                &-title {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$Raleway;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+
+                &-fields {
+                    display: flex;
+                    align-items: center;
+                    gap: 20px;
+
+                    & label {
+                        display: flex;
+                        align-items: center;
+                        gap: 7px;
+                        color: #212529;
+                        font-family: variables.$FontFamily;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+
+                        & input {
+                            accent-color: #000;
+                            width: 17px;
+                            height: 17px;
+                        }
+                    }
+                }
+            }
+
+            &-bottom {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                &-title {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$Raleway;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+
+                &-fields {
+                    max-width: 350px;
+                    width: 100%;
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                    row-gap: 12px;
+                    column-gap: 20px;
+
+                    & label {
+                        display: flex;
+                        align-items: center;
+                        gap: 7px;
+                        color: #212529;
+                        font-family: variables.$FontFamily;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+
+                        & input {
+                            width: 17px;
+                            height: 17px;
+                            accent-color: #000;
+                        }
+                    }
+                }
+            }
+        }
+
+        &-footer {
+            & .form-mb {
+                & label {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$Raleway;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+
+                & input {
+                    border-radius: 4px;
+                    border: 1px solid #F1F1F1;
+                    background: #FCFCFC;
+                }
+            }
+        }
+
+        &-licenses {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            & input[type='checkbox'] {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 5px;
+                background: variables.$MainColorText;
+
+                &:checked {
+                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9' fill='none'%3E%3Cpath d='M10.1663 1.5L4.61079 7.33333L1.83301 4.41667M10.1662 1.5L4.61066 7.33333' stroke='white' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
+                    background-repeat: no-repeat;
+                    background-position: center;
+
+                }
+            }
+
+            & label {
+                color: variables.$MainColorText;
+                font-family: variables.$FontFamily;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 140%;
+
+                & a {
+                    color: variables.$MainColorText;
+                    font-family: variables.$FontFamily;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 140%;
+                    text-decoration-line: underline;
+                    text-decoration-style: solid;
+                    text-decoration-skip-ink: auto;
+                    text-decoration-thickness: 7%;
+                    text-underline-offset: auto;
+                    text-underline-position: from-font;
+                }
+            }
+        }
+
+        &-btn {
+            max-width: 204px;
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            align-self: center;
+            justify-content: center;
+            border-radius: 8px;
+            background-color: variables.$MainColorText;
+            color: variables.$SecondColorText;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            letter-spacing: 0.32px;
+            transition: background-color variables.$time ease;
+
+            &:focus, &:hover:not(:disabled) {
+                color: variables.$SecondColorText;
+                background-color :#383838;
+            }
+
+            &:disabled {
+                border: 1px solid #7B7B7B;
+                background-color: rgba(27, 27, 27, 0.45);
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    &.fancybox-content {
+        max-width: 600px !important;
+        width: 100%;
+        padding: clamp(0.938rem, 0.519rem + 1.86vw, 2.75rem);
+    }
+}
+
+.rations__dish {
+    position: relative;
+    height: 435px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 20px;
+    border: 1px solid #DCDFE8;
+    background: variables.$SecondColorText;
+    overflow: hidden;
+
+    &-img {
+        width: 100%;
+        height: 232px;
+
+        & img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+        height: 100%;
+
+        &-title {
+            color: variables.$MainColorText;
+            font-family: variables.$OpenSans;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+        }
+
+        &-properties {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            &-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+
+                &-title {
+                    color: variables.$AdditionalColorText;
+                    font-variant-numeric: lining-nums proportional-nums;
+                    font-family: variables.$OpenSans;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    white-space: nowrap;
+                }
+
+                &-dots {
+                    flex: 1 1 auto;
+                    height: 1px;
+                    align-self: end;
+                    background-image: url("/resources/images/line_bg.png");
+                    background-repeat: repeat-x;
+                    background-position: center;
+                }
+
+                &-value {
+                    color: variables.$MainColorText;
+                    font-variant-numeric: lining-nums proportional-nums;
+                    font-family: variables.$OpenSans;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 700;
+                    line-height: normal;
+                    white-space: nowrap;
+                }
+
+            }
+        }
+    }
+
+    &-consist {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        padding: 5px 8px;
+        border-radius: 4px;
+        background-color: #44BFB9;
+        color: #FFF;
+        font-family: variables.$Raleway;
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+        text-transform: uppercase;
+        opacity: 1;
+        transition: opacity variables.$time ease;
+
+        &:hover {
+            opacity: 0.8;
+            color: #FFF;
+        }
+    }
+
+}
+
+.rations__total {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 33px 20px;
+    width: 282px;
+    height: 435px;
+    border-radius: 20px;
+    background: #FFF;
+
+    &-title {
+        color: variables.$MainColorText;
+        font-family: variables.$OpenSans;
+        align-self: center;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+    }
+
+    &-properties {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+
+        &-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            &-title {
+                color: variables.$AdditionalColorText;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+            }
+
+            &-dots {
+                flex: 1 1 auto;
+                height: 1px;
+                align-self: end;
+                background-image: url("/resources/images/line_bg.png");
+                background-repeat: repeat-x;
+                background-position: center;
+            }
+
+            &-value {
+                color: variables.$MainColorText;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: normal;
+            }
+        }
+    }
+}
+
+.consist__modal {
+    border-radius: 20px;
+    background: #FFF;
+
+    &.fancybox-content {
+        max-width: 500px !important;
+        width: 100%;
+        padding: 0;
+
+        & .fancybox-close-small {
+            color: #fff;
+        }
+    }
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &-img {
+        width: 100%;
+        height: 249px;
+
+        & img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding:clamp(0.938rem, 0.721rem + 0.96vw, 1.875rem);
+
+        &-title {
+            color: variables.$MainColorText;
+            font-family: variables.$OpenSans;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+        }
+
+        &-kcal {
+            color: variables.$MainColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+        }
+
+        &-caption {
+            color: variables.$AdditionalColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 140%;
+        }
+    }
+
+}
+
+
+.rations__slider {
+
+}

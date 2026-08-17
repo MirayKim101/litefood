@@ -1,0 +1,26 @@
+@use '/resources/scss/common/variables';
+
+@media(max-width: 700px) {
+    .banner {
+        &__slider {
+            &-slide {
+                flex-direction: column;
+                gap: 10px;
+                &-content {
+                    align-items: center;
+                    width: 100%;
+
+                    &-buttons {
+                        &-slider {
+                            display: none;
+                        }
+                    }
+                }
+
+                &-img {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

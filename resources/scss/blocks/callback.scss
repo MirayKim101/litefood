@@ -1,0 +1,178 @@
+@use '/resources/scss/common/variables';
+
+.callback {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url("/resources/images/callback_bg.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    overflow: hidden;
+
+    &__wrapper {
+        display: flex;
+      justify-content: end;
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.5rem, 1.471rem + 0.13vw, 1.625rem);
+
+        &-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            &-title {
+                color: variables.$SecondColorText;
+            }
+
+            &-subtitle {
+                color: variables.$SecondColorText;
+                font-family: variables.$OpenSans;
+                font-size: 18px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: normal;
+            }
+        }
+
+        &-form {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+
+            &-inputs {
+
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1.25rem, 1.207rem + 0.19vw, 1.438rem);
+
+                &-fields {
+                    display: flex;
+                    align-items: center;
+                    gap: clamp(1.25rem, 1.178rem + 0.32vw, 1.563rem);
+
+                    & > .form-mb {
+                        width: 280px;
+                        border-radius: 8px;
+                        border: 1px solid rgba(170, 170, 170, 0.81);
+                        background: #F5F5F5;
+                        overflow: hidden;
+                    }
+                }
+
+                & > .form-mb {
+                    width: 100%;
+                    height: 96px;
+
+                    & textarea {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 8px;
+                        border: 1px solid rgba(170, 170, 170, 0.81);
+                        background: #F5F5F5;
+                        overflow: hidden;
+                        resize: none;
+                    }
+                }
+
+            }
+
+            &-info {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1.25rem, 1.12rem + 0.58vw, 1.813rem);
+
+                &-privacy {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    & > input[type="checkbox"] {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        background: variables.$SecondColorText;
+                        border: none;
+                        outline: none;
+                        width: 24px;
+                        height: 24px;
+                    }
+
+                    & > input[type="checkbox"]:checked {
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11' fill='none'%3E%3Cpath d='M12 2L5.33333 9L2 5.5M11.9999 2L5.33319 9' stroke='%23161616' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E");
+                        background-repeat: no-repeat;
+                        background-size: 15px 15px;
+                        background-position: center;
+                    }
+
+                    & > label {
+                        color: variables.$SecondColorText;
+                        font-family: variables.$OpenSans;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 140%;
+
+                        & > a {
+                            color: variables.$SecondColorText;
+                            text-decoration-line: underline;
+                            text-decoration-style: solid;
+                            text-decoration-skip-ink: auto;
+                            text-decoration-thickness: 7%;
+                            text-underline-offset: auto;
+                            text-underline-position: from-font;
+                        }
+                    }
+                }
+
+                &-btn {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    align-self: flex-start;
+                    padding: 7px 20px;
+                    border-radius: 8px;
+                    border: 1px solid variables.$SecondColorText;
+                    background: rgba(27, 27, 27, 0.45);
+                    color: variables.$SecondColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    letter-spacing: 0.32px;
+
+
+                    &:disabled {
+                        cursor: not-allowed;
+                    }
+                    &:not(:disabled) {
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+
+    &__img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        & img {
+            width: 100%;
+            height: 130%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+
+
+}

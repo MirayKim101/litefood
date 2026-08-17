@@ -1,0 +1,38 @@
+@use "/resources/scss/common/variables";
+
+@media(max-width: 992px) {
+
+    .advantages {
+        &__list {
+            grid-template-columns: repeat(3, 1fr);
+
+
+
+        }
+    }
+
+}
+
+@media(max-width: 690px) {
+
+    .advantages {
+        &__list {
+            grid-template-columns: repeat(2, 1fr);
+
+
+        }
+    }
+
+}
+
+@media(max-width: 440px) {
+
+    .advantages {
+        &__list {
+            grid-template-columns: repeat(1, 1fr);
+
+
+        }
+    }
+
+}

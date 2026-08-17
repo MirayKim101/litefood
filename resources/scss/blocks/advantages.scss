@@ -1,0 +1,118 @@
+@use "/resources/scss/common/variables";
+
+.advantages {
+    padding-bottom: var(--section-gap);
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.313rem, 1.168rem + 0.64vw, 1.938rem);
+    }
+
+    &__title {
+        text-align: center;
+        color: variables.$MainColorText;
+        font-variant-numeric: lining-nums proportional-nums;
+        font-family: variables.$OpenSans;
+        font-size: clamp(2rem, 1.74rem + 1.15vw, 3.125rem);
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+
+        &-item {
+            position: relative;
+            padding: 30px;
+            border-radius: 20px;
+            background-color: #F9F9F9;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.313rem, 1.038rem + 1.22vw, 2.5rem);
+            transition: all variables.$time;
+            overflow: hidden;
+
+            &:after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url("/resources/images/bg.jpg") lightgray -86.467px 0px / 161.324% 106.189% no-repeat;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: 1;
+            }
+
+            &-content {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                user-select: none;
+
+                & span {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: 30px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+
+                & p {
+                    color: variables.$MainColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: clamp(1.125rem, 1.038rem + 0.38vw, 1.5rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+            }
+
+            &-img {
+                position: relative;
+                z-index: 2;
+                width: 50px;
+                height: 50px;
+
+                & img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: contain;
+                }
+            }
+
+            @media(hover: hover) and (pointer: fine) {
+                &:hover:after {
+                    opacity: 1
+                }
+
+                &:hover &-content {
+                    & span {
+                        color: #FFF;
+                    }
+
+                    & p {
+                        color: #FFF;
+                    }
+                }
+
+                &:hover &-img {
+                    & svg {
+                        fill: #fff;
+                    }
+                }
+            }
+
+
+        }
+    }
+}

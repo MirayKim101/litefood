@@ -1,0 +1,91 @@
+@use '/resources/scss/common/variables';
+
+.faq {
+    width: 100%;
+    padding-bottom: var(--section-gap);
+    &__wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.25rem, 1.091rem + 0.71vw, 1.938rem);
+    }
+
+    &__title {
+        color: variables.$MainColorText;
+
+    }
+
+    &__list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+
+        &-item {
+            width: 100%;
+            border-top: 1px solid #DCDFE8;
+
+            &:last-child {
+                border-bottom: 1px solid #DCDFE8;
+            }
+
+            &-header {
+                position: relative;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: clamp(1.25rem, 1.12rem + 0.58vw, 1.813rem) clamp(1.25rem, 1.12rem + 0.58vw, 1.813rem) clamp(1.25rem, 1.12rem + 0.58vw, 1.813rem) 0;
+
+                &-title {
+                    text-align: left;
+                    color: variables.$MainColorText;
+
+                }
+            }
+
+            &-content {
+                height: 0;
+                overflow: hidden;
+                transition: height variables.$time ease;
+
+                & p {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 140%;
+                    padding-bottom: clamp(1.25rem, 1.091rem + 0.71vw, 1.938rem);
+                }
+            }
+
+
+            &-icon {
+                position: absolute;
+                right: 29px;
+                top: 50%;
+                transform: translateY(-50%);
+                transition: all variables.$time;
+                opacity: 1;
+                visibility: visible;
+
+                &.minus {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+            }
+
+            &.open &-icon {
+                &.plus {
+                   opacity: 0;
+                    visibility: hidden;
+                }
+
+                &.minus {
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+        }
+    }
+}

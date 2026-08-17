@@ -1,0 +1,21 @@
+@use '/resources/scss/common/variables';
+
+@media(max-width: 992px) {
+    .header {
+
+        &__nav {
+            display: none;
+        }
+
+        &__info {
+            display: none;
+        }
+
+        &__mobile {
+            display: block;
+
+
+        }
+    }
+
+}

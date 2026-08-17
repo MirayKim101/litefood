@@ -1,0 +1,148 @@
+@use '/resources/scss/common/variables';
+
+.news {
+    padding-bottom: var(--section-gap);
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.25rem, 1.091rem + 0.71vw, 1.938rem);
+    }
+
+    &__title {
+        color: variables.$MainColorText;
+
+    }
+
+    &__slider {
+        width: 100%;
+
+        &-list {
+            display: grid;
+            grid-template-columns: minmax(0, 587px) minmax(0, 587px);
+            grid-template-rows: 208px 208px;
+            gap: 25px;
+            max-width: calc(587px * 2 + 25px);
+        }
+
+        &-slide {
+            position: relative;
+            padding: clamp(1.25rem, 1.106rem + 0.64vw, 1.875rem);
+            border-radius: 20px;
+            border: 1px solid #DCDFE8;
+            overflow: hidden;
+            display: flex;
+            align-items: end;
+
+            &:first-child {
+                grid-row: span 2;
+                height: 431px;
+
+                & .news__slider-slide-content {
+                    &-date {
+                        color: variables.$SecondColorText;
+                    }
+
+                    &-text {
+                        &-title {
+                            color: variables.$SecondColorText;
+                        }
+
+                        & p {
+                            color: variables.$SecondColorText;
+                        }
+                    }
+                }
+            }
+
+            &:nth-child(n+2) {
+                height: 208px;
+            }
+
+            &-img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+
+                &:after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    background: rgba(0, 0, 0, 0.5);
+                    width: 100%;
+                    height: 100%;
+
+                }
+
+                & img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: cover;
+                }
+            }
+
+            &-content {
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-direction: column;
+
+                gap: clamp(0.563rem, 0.519rem + 0.19vw, 0.75rem);
+
+                &-date {
+                    color: variables.$MainColorText;
+                    font-variant-numeric: lining-nums proportional-nums;
+                    font-family: variables.$OpenSans;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 140%;
+                }
+
+                &-text {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(0.563rem, 0.519rem + 0.19vw, 0.75rem);
+
+                    &-title {
+                        color: variables.$MainColorText;
+
+                    }
+
+                    & p {
+                        color: variables.$AdditionalColorText;
+                        font-family: variables.$OpenSans;
+                        font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 140%;
+                    }
+                }
+            }
+        }
+
+        &-pagination {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+
+            & .swiper-pagination-bullet {
+                margin-right: 5px;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #CCC;
+                transition: all variables.$time;
+            }
+
+            & .swiper-pagination-bullet-active {
+                background: variables.$MainColorText;
+                margin-right: 10px;
+            }
+        }
+    }
+}

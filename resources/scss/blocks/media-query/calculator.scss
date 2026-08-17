@@ -1,0 +1,44 @@
+@media(max-width: 680px) {
+    .calculator {
+        border-radius: 0;
+        &__content {
+            flex-direction: column;
+            gap: 20px;
+
+            &-left {
+                &-gender {
+                    &-fields {
+                        flex-direction: row;
+                        gap: 40px;
+                    }
+                }
+
+                &-growth {
+                    & input {
+                        max-width: 100%;
+                    }
+                }
+
+                &-activities {
+                    max-width: 100%;
+                }
+            }
+
+            &-right {
+                max-width: 100%;
+
+                &-age {
+                    & input {
+                        max-width: 100%;
+                    }
+                }
+
+                &-weight {
+                    & input {
+                        max-width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

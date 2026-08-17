@@ -1,0 +1,70 @@
+@use '/resources/scss/common/variables';
+
+.about {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(0.813rem, 0.654rem + 0.71vw, 1.5rem);
+
+        &-item {
+            width: clamp(9.813rem, 8.01rem + 8.01vw, 17.625rem);
+            height: clamp(12.313rem, 9.933rem + 10.58vw, 22.625rem);
+            border-radius: 20px;
+            overflow: hidden;
+
+            & img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+        }
+    }
+
+    &__text {
+        max-width: 512px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1rem, 0.87rem + 0.58vw, 1.563rem);
+
+        & p {
+            color: variables.$AdditionalColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: clamp(1.125rem, 1.067rem + 0.26vw, 1.375rem);
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        &-title {
+            display: flex;
+            align-items: center;
+
+            & h2 {
+                color: variables.$MainColorText;
+                font-weight: 400;
+            }
+
+            & span {
+                font-weight: 700;
+
+            }
+
+
+
+        }
+
+
+    }
+}

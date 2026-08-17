@@ -1,0 +1,39 @@
+@use '/resources/scss/common/variables';
+
+
+@media(max-width: 992px) {
+    .about {
+        &__wrapper {
+            flex-direction: column-reverse;
+            gap: 49px;
+        }
+
+        &__text {
+            max-width: 100%;
+        }
+
+        &__list {
+            grid-template-columns: repeat(4,1fr);
+        }
+    }
+}
+
+@media(max-width: 860px) {
+    .about {
+
+
+        &__list {
+            grid-template-columns: repeat(3,1fr);
+        }
+    }
+}
+
+@media(max-width: 590px) {
+    .about {
+
+
+        &__list {
+            grid-template-columns: repeat(2,1fr);
+        }
+    }
+}

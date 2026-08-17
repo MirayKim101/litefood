@@ -1,0 +1,48 @@
+@use '/resources/scss/common/variables';
+
+
+@media(max-width: 790px) {
+    .news {
+        &__slider {
+            &-list {
+                display: flex;
+                gap: 0;
+            }
+
+            &-slide {
+                flex: 0 0 auto;
+
+                &:first-child {
+                    height: auto;
+                    & .news__slider-slide-content {
+                        &-date {
+                            color: variables.$MainColorText;
+                        }
+                        &-text {
+                            &-title {
+                                color: variables.$MainColorText;
+                            }
+                            & p {
+                                color: variables.$AdditionalColorText;
+                            }
+                        }
+                    }
+                }
+
+                &:nth-child(n+2) {
+                    height: auto;
+                }
+
+
+
+                &-img {
+                    display: none;
+                }
+            }
+
+            &-pagination {
+                display: flex;
+            }
+        }
+    }
+}

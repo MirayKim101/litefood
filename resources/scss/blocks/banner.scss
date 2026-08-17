@@ -1,0 +1,131 @@
+@use '/resources/scss/common/variables';
+
+.banner {
+    &__slider {
+        position: relative;
+        width: 100%;
+        height: clamp(39.375rem, 38.077rem + 5.77vw, 45rem);
+
+        &-slide {
+            position: relative;
+            display: flex ;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+
+            &-content {
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 27px;
+                width: 50%;
+
+
+                &-title {
+                    color: variables.$MainColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: clamp(1.75rem, 1.433rem + 1.41vw, 3.125rem);
+                    font-style: normal;
+                    font-weight: 700;
+                    line-height: normal;
+
+                    & span {
+                        white-space: nowrap;
+                        color: variables.$MainColorText;
+                        font-family: variables.$Pattaya;
+                        font-size: clamp(1.75rem, 1.433rem + 1.41vw, 3.125rem);
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+                    }
+                }
+
+                &-buttons {
+                    display: flex;
+                    align-items: center;
+                    gap: 50px;
+
+                    &-cta {
+                        & a {
+                            padding: 13px 20px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            max-width: 239px;
+                            height: 48px;
+                            border-radius: 8px;
+                            background: variables.$MainColorText;
+                            color: variables.$SecondColorText;
+                            font-family: variables.$OpenSans;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: normal;
+                            letter-spacing: 0.32px;
+                        }
+                    }
+
+                    &-slider {
+                        display: flex;
+                        align-items: center;
+                        gap: 34px;
+
+                        &-prev, &-next {
+                            fill: #161616;
+
+                            &.swiper-button-disabled {
+                                fill: #727272;
+                                opacity: .5;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &-img {
+               position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                height: 100%;
+                width: 100%;
+
+                & img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: cover;
+                }
+            }
+        }
+
+        &-pagination {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            & .swiper-pagination-bullet {
+                width: 8px;
+                height: 8px;
+                background-color: #ccc;
+                border-radius: 50%;
+                opacity: 1;
+                transition: all .3s ease;
+            }
+
+            & .swiper-pagination-bullet-active {
+                background-color: #000;
+                box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000;
+            }
+
+
+        }
+    }
+}

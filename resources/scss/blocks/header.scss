@@ -1,0 +1,289 @@
+@use '/resources/scss/common/variables';
+@use "/resources/scss/common/mixins";
+
+
+.header {
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+
+    &__nav {
+        &-list {
+            display: flex;
+            align-items: center;
+            gap: 41px;
+
+            & li {
+                & a {
+                    color: variables.$MainColorText;
+                    font-variant-numeric: lining-nums proportional-nums;
+                    font-family: variables.$OpenSans;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    transition: all variables.$time;
+                }
+
+                &:hover {
+                    & a {
+                        font-weight: 700;
+
+                    }
+                }
+
+            }
+
+
+        }
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 37px;
+    }
+
+    &__social {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+
+        &-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 39px;
+            height: 39px;
+            border-radius: 40px;
+            border: 1px solid #747474;
+            background-color: variables.$SecondColorText;
+            transition: background-color variables.$time ease;
+
+            & svg {
+                fill: #161616;
+                transition: fill variables.$time ease;
+
+            }
+
+            &:hover {
+                background-color: variables.$MainColorText;
+
+                & svg {
+                    fill: variables.$SecondColorText;
+                }
+            }
+        }
+    }
+
+    &__contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        &-phone {
+            display: flex;
+            justify-content: flex-end;
+            color: variables.$MainColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        &-schedule {
+            color: variables.$MainColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+
+        }
+    }
+
+    &__mobile {
+        position: relative;
+        display: none;
+        z-index: 1000;
+
+        &-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            & a, button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 4px;
+                padding: 12px 8px;
+                width: 42px;
+                height: 42px;
+            }
+
+            &-phone {
+                background: #F9F9F9;
+            }
+
+            &-burger {
+                position: relative;
+                background: variables.$MainColorText;
+
+                & span {
+                    position: relative;
+                    display: block;
+                    width: 26px;
+                    height: 2px;
+                    background-color: variables.$SecondColorText;
+                    transition: background-color variables.$time ease;
+
+                    &::before, &::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        width: 26px;
+                        height: 2px;
+                        background: variables.$SecondColorText;
+                        transition: transfrom variables.$time ease;
+                    }
+
+                    &::before {
+                        top: -8px;
+
+                    }
+
+                    &::after {
+                        bottom: -8px;
+
+                    }
+
+                }
+            }
+        }
+
+        &-content {
+            width: 360px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 68px;
+            background: #161616;
+            position: absolute;
+            padding: 30px 16px;
+            margin-top: 15px;
+            right: -100%;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-20px);
+            transition: opacity variables.$time ease, transform variables.$time ease;
+
+            &-nav {
+                &-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 35px;
+
+                    & li {
+                        & a {
+                            color: variables.$SecondColorText;
+                            font-variant-numeric: lining-nums proportional-nums;
+                            font-family: variables.$OpenSans;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 700;
+                            line-height: normal;
+                        }
+                    }
+                }
+            }
+
+            &-info {
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+
+                &-contacts {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 13px;
+
+                    &-phone {
+                        color: variables.$SecondColorText;
+                        font-variant-numeric: lining-nums proportional-nums;
+                        font-family: variables.$OpenSans;
+                        font-size: 20px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+                    }
+
+                    &-schedule {
+                        color: variables.$SecondColorText;
+                        font-variant-numeric: lining-nums proportional-nums;
+                        font-family: variables.$OpenSans;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+                    }
+                }
+
+                &-social {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 39px;
+                        height: 39px;
+                        border-radius: 40px;
+                        border: 1px solid #747474;
+                    }
+                }
+            }
+
+
+        }
+
+        &.active &-content {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+            right: -15px;
+        }
+
+        &.active &-buttons {
+            &-burger {
+                & span {
+                    background: transparent;
+
+                    &::before {
+                        transform: rotate(45deg);
+                        top: 0;
+                    }
+
+                    &::after {
+                        transform: rotate(-45deg);
+                        bottom: 0;
+                    }
+
+                }
+            }
+        }
+    }
+}

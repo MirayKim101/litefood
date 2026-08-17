@@ -1,0 +1,33 @@
+@use '/resources/scss/common/variables';
+
+
+@media(max-width: 768px) {
+    .footer {
+        &__top {
+            grid-template-columns: repeat(2, 1fr);
+            place-items: flex-start;
+            gap: 24px;
+            align-items: center;
+        }
+
+        &__bottom {
+            grid-template-columns: repeat(2, 1fr);
+            place-items: flex-start;
+            gap: 24px;
+            align-items: center;
+        }
+    }
+}
+
+@media(max-width: 568px) {
+    .footer {
+
+
+        &__bottom {
+            grid-template-columns: repeat(1, 1fr);
+            place-items: flex-start;
+            gap: 24px;
+            align-items: center;
+        }
+    }
+}

@@ -1,0 +1,102 @@
+@media(max-width: 1250px) {
+    .rations {
+        &__content {
+            &-meals {
+                gap: 30px;
+
+                &-body {
+                    &-list {
+                        grid-template-columns: repeat(3, 1fr);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 992px) {
+    .rations {
+        &__content {
+            &-meals {
+                &-body {
+                    &-list {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 1180px) {
+    .rations {
+        &__content {
+            &-meals {
+                &-top {
+                    flex-direction: column;
+
+                    &-next {
+                        align-self: start;
+                    }
+                }
+            }
+        }
+
+        &__days {
+            justify-content: flex-start;
+            gap: 14px;
+            overflow-x: scroll;
+        }
+
+        &__tabs {
+            flex-direction: column;
+            gap: 14px;
+
+            &-tab {
+                max-width: 100%;
+            }
+        }
+    }
+}
+
+@media(max-width: 576px) {
+    .rations {
+        &__content {
+
+            &-meals {
+                &-body {
+
+
+                }
+            }
+
+            &-info {
+                flex-direction: column;
+
+                &-calculator {
+                    max-width: 100%;
+                }
+            }
+        }
+
+        &__select {
+            max-width: 100%;
+
+
+        }
+
+        &__total {
+            margin-top: 20px;
+            width: 100%;
+            height: 335px;
+        }
+    }
+}
+
+@media(max-width: 480px) {
+
+
+    .consist__modal {
+        border-radius: 0;
+    }
+}

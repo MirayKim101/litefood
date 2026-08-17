@@ -1,0 +1,223 @@
+@use '/resources/scss/common/variables';
+
+
+.footer {
+    position: relative;
+
+    &__wrapper {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 200px;
+        padding-bottom: 50px;
+        padding-top: 110px;
+    }
+
+    &__top {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: space-between;
+        place-items: center;
+        align-self: center;
+
+
+        &-address {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            max-width: 337px;
+            width: 100%;
+
+            &-subtitle {
+                color: #808080;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+            }
+
+            &-title {
+                color: variables.$MainColorText;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: clamp(1rem, 0.885rem + 0.51vw, 1.5rem);
+                font-style: normal;
+                font-weight: 600;
+                line-height: 140%;
+            }
+        }
+
+        &-contacts {
+            max-width: 193px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+
+            &-subtitle {
+                color: #808080;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+            }
+
+            &-content {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+
+                & a {
+                    color: variables.$MainColorText;
+                    font-variant-numeric: lining-nums proportional-nums;
+                    font-family: variables.$OpenSans;
+                    font-size: clamp(1rem, 0.885rem + 0.51vw, 1.5rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: normal;
+                }
+            }
+        }
+
+        &-social {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            max-width: 137px;
+            width: 100%;
+
+            &-subtitle {
+                display: block;
+                color: #808080;
+                font-variant-numeric: lining-nums proportional-nums;
+                font-family: variables.$OpenSans;
+                font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+            }
+
+            &-list {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+
+                &-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 56px;
+                    height: 56px;
+                    border-radius: 40px;
+                    border: 1px solid #747474;
+                    background-color: variables.$SecondColorText;
+                    transition: background-color variables.$time ease;
+
+                    & svg {
+                        flex-shrink: 0;
+                        fill: #161616;
+                        transition: fill variables.$time ease;
+
+                    }
+
+                    &:hover {
+                        background-color: variables.$MainColorText;
+
+                        & svg {
+                            fill: variables.$SecondColorText
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+    &__bottom {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: space-between;
+        place-items: center;
+        align-self: center;
+
+        &-licenses {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            & a {
+                display: block;
+                color: variables.$AdditionalColorText;
+                font-family: variables.$OpenSans;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 20.48px;
+                transition: all variables.$time;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &-site {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            &-text {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                & span {
+                    color: variables.$AdditionalColorText;
+                    font-family: variables.$OpenSans;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    transition: all variables.$time;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+
+        &-copy {
+            color: variables.$AdditionalColorText;
+            font-variant-numeric: lining-nums proportional-nums;
+            font-family: variables.$OpenSans;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20.48px;
+        }
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+    }
+
+}
+
+
